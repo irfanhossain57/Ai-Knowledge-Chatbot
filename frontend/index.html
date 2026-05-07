@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">📚 Knowledge Bot</div>
+            <div class="user-info" id="userInfo">
+                <button id="loginBtn" class="auth-btn">Login</button>
+                <button id="registerBtn" class="auth-btn">Register</button>
+                <button id="logoutBtn" class="auth-btn" style="display:none;">Logout</button>
+            </div>
+            <div class="upload-area" id="uploadArea" style="display:none;">
+                <input type="file" id="fileInput" accept=".pdf,.txt" style="display:none;">
+                <button id="uploadFileBtn" class="upload-btn">📄 Upload PDF/TXT</button>
+                <button id="addWebBtn" class="upload-btn" style="margin-top: 8px;">🌐 Add Webpage</button>
+                <div id="uploadStatusMsg"></div>
+            </div>
+            <!-- Document management section -->
+            <div id="docManageArea" style="display:none; margin-top: 20px;">
+                <button id="toggleDocsBtn" class="upload-btn" style="background:#4a5568;">📋 Manage Documents</button>
+                <div id="docListContainer" style="display:none; margin-top: 8px;">
+                    <div id="docList" style="max-height: 300px; overflow-y: auto; background:#f1f3f5; border-radius: 8px; padding: 8px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main chat area -->
+        <div class="chat-main">
+            <div class="chat-header">
+                <h2>✨ Knowledge Assistant</h2>
+                <p>Answers from your documents only</p>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="system-msg">👋 Welcome! Please login to start.</div>
+            </div>
+            <div class="input-area">
+                <textarea id="questionInput" rows="1" placeholder="Ask anything from the knowledge base..." disabled></textarea>
+                <button id="sendBtn" disabled>Send</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

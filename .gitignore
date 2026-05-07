@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+env/
+venv/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Backend specific
+backend/.env
+backend/data/
+backend/uploads/
+backend/*.log
+backend/.env.local
+
+# ChromaDB (vector database)
+chromadb/
+*.parquet
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+chatbot.log
+
+# Frontend (no build artifacts, it's raw HTML/CSS/JS)
+# but we keep everything except maybe node_modules if you added any
+node_modules/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+*.tmp
+*.bak
