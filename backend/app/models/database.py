@@ -1,6 +1,6 @@
-from sqlalchemy import create_engine, Column, Integer, String, Text, DateTime
+from sqlalchemy import create_engine, Column, Integer, String, Text, DateTime, ForeignKey
 from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import sessionmaker, relationship
 from datetime import datetime
 from ..config import settings
 
@@ -13,14 +13,17 @@ class User(Base):
     id = Column(Integer, primary_key=True, index=True)
     username = Column(String, unique=True, index=True)
     hashed_password = Column(String)
-    role = Column(String, default="user")  # "admin" or "user"
+    role = Column(String, default="user")
+    documents = relationship("Document", back_populates="owner")  # NEW
 
 class Document(Base):
     __tablename__ = "documents"
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String, index=True)
-    source = Column(String)  # file path or url
-    source_type = Column(String)  # "pdf", "text", "web"
+    source = Column(String)
+    source_type = Column(String)
+    user_id = Column(Integer, ForeignKey("users.id"))  # NEW
     uploaded_at = Column(DateTime, default=datetime.utcnow)
+    owner = relationship("User", back_populates="documents")  # NEW
 
 Base.metadata.create_all(bind=engine)

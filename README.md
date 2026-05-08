@@ -1,29 +1,33 @@
-# AI Knowledge Chatbot with Gemini Flash
+# AI Knowledge Chatbot
 
-Full‑stack chatbot that answers questions **only** from a custom knowledge base (PDF, text files, web pages). Built with FastAPI (backend) + vanilla JS frontend + ChromaDB + Gemini 1.5 Flash.
+A RAG‑based chatbot that answers questions **only** from your uploaded documents (PDF, text, webpages). Built with FastAPI, ChromaDB, sentence‑transformers, and a local Hugging Face QA model.
 
 ## Features
-- ✅ Trainable on any document collection (incremental updates)
-- ✅ Answers strictly from knowledge base (graceful fallback)
-- ✅ Intelligent retrieval (vector search, context‑aware)
-- ✅ Short‑term conversation memory (per session)
-- ✅ Supports PDF, .txt, web page ingestion
-- ✅ Authentication (JWT, user/admin roles)
-- ✅ Admin endpoints to manage knowledge base
-- ✅ Automatic API docs (Swagger)
-- ✅ Logging for backend
+
+- ✅ Train on custom knowledge base (PDF, TXT, webpage)
+- ✅ Accurate answers only from your documents
+- ✅ Graceful fallback for out‑of‑scope questions
+- ✅ Intelligent retrieval (vector search)
+- ✅ Conversation memory (per session)
+- ✅ User authentication (JWT) + admin role
+- ✅ Modern chat UI with dark/light glassmorphic design
+- ✅ Document management (add/delete from UI)
+- ✅ Self‑contained – no external API keys required
 
 ## Tech Stack
-- **Backend**: FastAPI, ChromaDB, sentence‑transformers, Gemini Flash API
-- **Frontend**: HTML/CSS/JS (no framework)
-- **Vector Embeddings**: all‑MiniLM‑L6‑v2 (local)
 
-## Setup
+- **Backend**: FastAPI, SQLite, ChromaDB, sentence‑transformers, transformers (distilbert)
+- **Frontend**: HTML/CSS/JS (vanilla), Fetch API
+- **Authentication**: JWT with bcrypt
 
-### 1. Clone & environment
-```bash
-git clone <repo>
-cd project/backend
-python -m venv venv
-source venv/bin/activate  # or .\venv\Scripts\activate on Windows
-pip install -r requirements.txt
+## Quick Start
+
+1. Clone the repo
+2. Set up virtual environment, install dependencies (see `backend/requirements.txt`)
+3. Run backend: `cd backend && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload`
+4. Run frontend: `cd frontend && python -m http.server 5500`
+5. Open `http://localhost:5500`, register, login, upload documents, ask questions.
+
+## License
+
+MIT
